@@ -75,6 +75,7 @@ try {
     // PASO 6: Guardar información del usuario en la sesión PHP
     $_SESSION['user'] = $userData;              // Datos del usuario para mostrar en la UI
     $_SESSION['access_token'] = $token;         // Token para futuras peticiones a Google APIs
+    $_SESSION['provider'] = 'google';           // Identificar que el login fue con Google
     
     // PASO 7: Guardar el refresh token si está disponible (solo la primera vez)
     // El refresh token permite renovar el access token sin pedir autorización de nuevo

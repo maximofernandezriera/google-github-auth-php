@@ -1,6 +1,6 @@
 # ⚡ Inicio Rápido - 5 Minutos
 
-Guía express para poner en marcha la autenticación con Google.
+Guía express para poner en marcha la autenticación con Google y GitHub.
 
 ## 🎯 Pasos Rápidos
 
@@ -76,9 +76,28 @@ Y agrégalo en Google Cloud Console.
 ### ❌ Página en blanco
 **Solución**: Revisa que ejecutaste `composer install`.
 
+## 🐙 Configurar GitHub OAuth
+
+Si también quieres GitHub:
+
+1. Ve a: https://github.com/settings/developers
+2. **New OAuth App**
+3. Callback URL: `http://localhost:8000/github-redirect.php`
+4. Copia Client ID y Client Secret
+5. Agrégalos a `config.php`:
+   ```php
+   'github_client_id' => 'TU_GITHUB_CLIENT_ID',
+   'github_client_secret' => 'TU_GITHUB_CLIENT_SECRET',
+   'github_redirect_uri' => 'http://localhost:8000/github-redirect.php',
+   'github_scopes' => 'user:email'
+   ```
+
+**Documentación completa**: [GITHUB-OAUTH.md](GITHUB-OAUTH.md)
+
 ## 📖 Documentación Completa
 
 - **README.md**: Guía completa paso a paso
+- **GITHUB-OAUTH.md**: Configuración de GitHub OAuth
 - **FLUJO-OAUTH.md**: Explicación técnica del flujo OAuth
 - **config.example.php**: Plantilla de configuración
 

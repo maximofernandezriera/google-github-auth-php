@@ -1,12 +1,14 @@
-# 🔐 Autenticación con Google OAuth en PHP
+# 🔐 Autenticación OAuth en PHP (Google + GitHub)
 
-Aplicación simple de PHP que permite a los usuarios iniciar sesión con su cuenta de Google utilizando OAuth 2.0.
+Aplicación simple de PHP que permite a los usuarios iniciar sesión con su cuenta de **Google** o **GitHub** utilizando OAuth 2.0.
 
 ## 📋 Requisitos Previos
 
 - PHP 7.4 o superior
 - Composer
-- Cuenta de Google Cloud Platform
+- Extensión cURL de PHP habilitada
+- Cuenta de Google Cloud Platform (para Google OAuth)
+- Cuenta de GitHub (para GitHub OAuth)
 
 ## 🚀 Instalación
 
@@ -90,9 +92,13 @@ Luego abre tu navegador en: `http://localhost:8000`
 php-google-auth/
 ├── composer.json          # Dependencias del proyecto
 ├── config.php            # Configuración OAuth (credenciales)
-├── index.php             # Página principal con botón de login
-├── redirect.php          # Callback de OAuth (procesa autenticación)
+├── config.example.php    # Plantilla de configuración
+├── index.php             # Página principal con botones de login
+├── redirect.php          # Callback de Google OAuth
+├── github-redirect.php   # Callback de GitHub OAuth
 ├── logout.php            # Cierra la sesión del usuario
+├── GITHUB-OAUTH.md       # Guía de configuración de GitHub
+├── FLUJO-OAUTH.md        # Documentación del flujo OAuth
 ├── .gitignore            # Archivos a ignorar en Git
 └── README.md             # Este archivo
 ```
@@ -282,11 +288,41 @@ if (isset($_SESSION['user'])) {
 - Verifica que `session_start()` esté al inicio de cada archivo
 - Comprueba los permisos del directorio de sesiones PHP
 
+## 🐙 Autenticación con GitHub
+
+Esta aplicación también soporta autenticación con GitHub OAuth. Para configurarlo:
+
+1. **Lee la guía completa**: [GITHUB-OAUTH.md](GITHUB-OAUTH.md)
+2. **Crea una OAuth App** en [GitHub Developer Settings](https://github.com/settings/developers)
+3. **Configura las credenciales** en `config.php`:
+   ```php
+   'github_client_id' => 'TU_GITHUB_CLIENT_ID',
+   'github_client_secret' => 'TU_GITHUB_CLIENT_SECRET',
+   'github_redirect_uri' => 'http://localhost:8000/github-redirect.php',
+   'github_scopes' => 'user:email'
+   ```
+
+### Diferencias entre Google y GitHub OAuth
+
+| Característica | Google | GitHub |
+|----------------|--------|--------|
+| **Callback** | `redirect.php` | `github-redirect.php` |
+| **Librería** | `google/apiclient` | cURL nativo |
+| **Datos del usuario** | `$_SESSION['user']` | `$_SESSION['user']` |
+| **Provider** | `$_SESSION['provider'] = 'google'` | `$_SESSION['provider'] = 'github'` |
+| **Campos únicos** | `given_name`, `family_name` | `username`, `profile_url` |
+
 ## 📚 Recursos Adicionales
 
+### Google OAuth
 - [Documentación oficial de Google OAuth 2.0](https://developers.google.com/identity/protocols/oauth2)
 - [Google API Client para PHP](https://github.com/googleapis/google-api-php-client)
 - [Consola de Google Cloud](https://console.cloud.google.com/)
+
+### GitHub OAuth
+- [Documentación oficial de GitHub OAuth](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps)
+- [GitHub Developer Settings](https://github.com/settings/developers)
+- [GitHub REST API](https://docs.github.com/en/rest)
 
 ## 📝 Licencia
 
